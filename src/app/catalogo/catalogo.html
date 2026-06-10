@@ -1,0 +1,17 @@
+<!-- <pre>Consigna N°1: Renderizar dinámicamente el Catálogo de productos</pre> -->
+<!-- <pre>Consigna N°2: Crear un componente para la Card de un producto y manejar su estado con Signals</pre> -->
+
+
+<main class="container mx-auto flex flex-col p-6">
+
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">Catálogo</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        @for(producto of Producto; track producto.id){
+        <app-card-producto [producto]="producto" (agregarAlCarrito)></app-card-producto>
+        } @empty {
+        <p class="text-gray-600">No hay productos disponibles</p>
+        }
+    </div>
+
+</main>
