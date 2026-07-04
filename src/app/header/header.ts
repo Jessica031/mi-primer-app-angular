@@ -10,10 +10,30 @@ import { Router, RouterLink } from '@angular/router';
 export class Header {
   private router = inject(Router)
 
+  authState: 'unauthenticated' | 'guest' | 'admin' = 'unauthenticated'
+  showLoginOptions = false
+
   irTailwind(): void {
     this.router.navigate(['tailwind'])
   }
 
-  isRol: boolean=true;
+  iniciarSesion(): void {
+    this.showLoginOptions = !this.showLoginOptions
+  }
+
+  loginInvitado(): void {
+    this.authState = 'guest'
+    this.showLoginOptions = false
+  }
+
+  loginAdministrador(): void {
+    this.authState = 'admin'
+    this.showLoginOptions = false
+  }
+
+  cerrarSesion(): void {
+    this.authState = 'unauthenticated'
+    this.showLoginOptions = false
+  }
 
 }
